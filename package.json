@@ -8,6 +8,7 @@
   "types": "index.ts",
   "sideEffects": false,
   "scripts": {
+    "preview": "vite",
     "check-types": "tsc --noEmit"
   },
   "peerDependencies": {
@@ -18,9 +19,11 @@
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
     "motion": "^12",
     "react": "^19",
     "react-dom": "^19",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.4"
   }
 }
