@@ -1,77 +1,166 @@
-/*
- * The eMenu DLS classes this library uses: the same names the eMenu apps'
- * theme gives the semantic tokens. The apps generate them with Tailwind;
- * this library has no Tailwind, so the ones in use are written out here.
- * Add a class when a component needs it.
- */
-.bg-canvas {
-  background-color: var(--emenu-bg-canvas);
-}
+@theme inline {
+  --background-color-canvas: var(--emenu-bg-canvas);
+  --background-color-raised: var(--emenu-bg-raised);
+  --background-color-faint: var(--emenu-bg-faint);
+  --background-color-subtle: var(--emenu-bg-subtle);
+  --background-color-hover: var(--emenu-bg-hover);
+  --background-color-pressed: var(--emenu-bg-pressed);
+  --background-color-selected: var(--emenu-bg-selected);
+  --background-color-disabled: var(--emenu-bg-disabled);
+  --background-color-strong: var(--emenu-bg-strong);
+  --background-color-strong-hover: var(--emenu-bg-strong-hover);
+  --background-color-skeleton: var(--emenu-bg-skeleton);
+  --background-color-skeleton-highlight: var(
+    --emenu-bg-skeleton-highlight
+  );
 
-.text-strong {
-  color: var(--emenu-text-strong);
-}
+  --text-color-strong: var(--emenu-text-strong);
+  --text-color-default: var(--emenu-text-default);
+  --text-color-subtle: var(--emenu-text-subtle);
+  --text-color-faint: var(--emenu-text-faint);
+  --text-color-placeholder: var(--emenu-text-placeholder);
+  --text-color-disabled: var(--emenu-text-disabled);
+  --text-color-strong-pressed: var(--emenu-text-strong-pressed);
+  --text-color-on-strong: var(--emenu-text-on-strong);
 
-.text-default {
-  color: var(--emenu-text-default);
-}
+  --border-color-default: var(--emenu-border-default);
+  --border-color-subtle: var(--emenu-border-subtle);
+  --border-color-disabled: var(--emenu-border-disabled);
+  --border-color-input: var(--emenu-border-input);
+  --border-color-strong: var(--emenu-border-strong);
+  --border-color-strong-hover: var(--emenu-border-strong-hover);
 
-.text-subtle {
-  color: var(--emenu-text-subtle);
-}
+  --text-color-icon-default: var(--emenu-icon-default);
+  --text-color-icon-subtle: var(--emenu-icon-subtle);
+  --text-color-icon-disabled: var(--emenu-icon-disabled);
+  --text-color-icon-pressed: var(--emenu-icon-pressed);
+  --text-color-icon-selected: var(--emenu-icon-selected);
+  --text-color-icon-on-strong: var(--emenu-icon-on-strong);
 
-.text-faint {
-  color: var(--emenu-text-faint);
-}
+  --ring-color-focus: var(--emenu-focus-ring);
+  --outline-color-focus: var(--emenu-focus-ring);
 
-.text-placeholder {
-  color: var(--emenu-text-placeholder);
-}
+  --background-color-empty: var(--emenu-empty-bg);
+  --text-color-empty-title: var(--emenu-empty-title);
+  --text-color-empty-body: var(--emenu-empty-body);
+  --text-color-empty-icon: var(--emenu-empty-icon);
 
-.text-on-strong {
-  color: var(--emenu-text-on-strong);
-}
+  --background-color-logo-white: var(--emenu-logo-bg-white);
+  --background-color-logo-black: var(--emenu-logo-bg-black);
+  --background-color-logo-brand: var(--emenu-logo-bg-brand);
 
-.border-default {
-  border-color: var(--emenu-border-default);
-}
+  --fill-illustration-soft-1: var(--emenu-illustration-soft-1);
+  --fill-illustration-soft-2: var(--emenu-illustration-soft-2);
+  --fill-illustration-soft-3: var(--emenu-illustration-soft-3);
+  --fill-illustration-soft-4: var(--emenu-illustration-soft-4);
+  --fill-illustration-soft-5: var(--emenu-illustration-soft-5);
+  --fill-illustration-soft-bg: var(--emenu-illustration-soft-bg);
+  --fill-illustration-mid-1: var(--emenu-illustration-mid-1);
+  --fill-illustration-mid-2: var(--emenu-illustration-mid-2);
+  --fill-illustration-mid-3: var(--emenu-illustration-mid-3);
+  --fill-illustration-mid-4: var(--emenu-illustration-mid-4);
+  --fill-illustration-mid-5: var(--emenu-illustration-mid-5);
+  --fill-illustration-mid-bg: var(--emenu-illustration-mid-bg);
+  --fill-illustration-strong-1: var(--emenu-illustration-strong-1);
+  --fill-illustration-strong-2: var(--emenu-illustration-strong-2);
+  --fill-illustration-strong-3: var(--emenu-illustration-strong-3);
+  --fill-illustration-strong-4: var(--emenu-illustration-strong-4);
+  --fill-illustration-strong-5: var(--emenu-illustration-strong-5);
+  --fill-illustration-strong-bg: var(--emenu-illustration-strong-bg);
 
-.border-input {
-  border-color: var(--emenu-border-input);
-}
+  --background-color-success-bg: var(--emenu-success-bg);
+  --background-color-success-bg-subtle: var(--emenu-success-bg-subtle);
+  --text-color-success-on-bg: var(--emenu-success-on-bg);
+  --text-color-success-on-bg-subtle: var(--emenu-success-on-bg-subtle);
+  --text-color-success-text: var(--emenu-success-text);
+  --text-color-success-icon: var(--emenu-success-icon);
+  --border-color-success-border: var(--emenu-success-border);
+  --border-color-success-focus-ring: var(--emenu-success-focus-ring);
 
-.bg-success-bg {
-  background-color: var(--emenu-success-bg);
-}
+  --background-color-destructive-bg: var(--emenu-destructive-bg);
+  --background-color-destructive-bg-subtle: var(
+    --emenu-destructive-bg-subtle
+  );
+  --text-color-destructive-on-bg: var(--emenu-destructive-on-bg);
+  --text-color-destructive-on-bg-subtle: var(
+    --emenu-destructive-on-bg-subtle
+  );
+  --text-color-destructive-text: var(--emenu-destructive-text);
+  --text-color-destructive-icon: var(--emenu-destructive-icon);
+  --border-color-destructive-border: var(--emenu-destructive-border);
+  --border-color-destructive-focus-ring: var(
+    --emenu-destructive-focus-ring
+  );
 
-.bg-success-bg-subtle {
-  background-color: var(--emenu-success-bg-subtle);
-}
+  --background-color-warning-bg: var(--emenu-warning-bg);
+  --background-color-warning-bg-subtle: var(--emenu-warning-bg-subtle);
+  --text-color-warning-on-bg: var(--emenu-warning-on-bg);
+  --text-color-warning-on-bg-subtle: var(--emenu-warning-on-bg-subtle);
+  --text-color-warning-text: var(--emenu-warning-text);
+  --text-color-warning-icon: var(--emenu-warning-icon);
+  --border-color-warning-border: var(--emenu-warning-border);
+  --border-color-warning-focus-ring: var(--emenu-warning-focus-ring);
 
-.text-success-icon {
-  color: var(--emenu-success-icon);
-}
+  --background-color-info-bg: var(--emenu-info-bg);
+  --background-color-info-bg-subtle: var(--emenu-info-bg-subtle);
+  --text-color-info-on-bg: var(--emenu-info-on-bg);
+  --text-color-info-on-bg-subtle: var(--emenu-info-on-bg-subtle);
+  --text-color-info-text: var(--emenu-info-text);
+  --text-color-info-icon: var(--emenu-info-icon);
+  --border-color-info-border: var(--emenu-info-border);
+  --border-color-info-focus-ring: var(--emenu-info-focus-ring);
 
-.border-success-border {
-  border-color: var(--emenu-success-border);
-}
+  --background-color-discovery-indigo-bg: var(
+    --emenu-discovery-indigo-bg
+  );
+  --background-color-discovery-indigo-bg-subtle: var(
+    --emenu-discovery-indigo-bg-subtle
+  );
+  --text-color-discovery-indigo-on-bg: var(
+    --emenu-discovery-indigo-on-bg
+  );
+  --text-color-discovery-indigo-on-bg-subtle: var(
+    --emenu-discovery-indigo-on-bg-subtle
+  );
+  --text-color-discovery-indigo-text: var(--emenu-discovery-indigo-text);
+  --text-color-discovery-indigo-icon: var(--emenu-discovery-indigo-icon);
+  --border-color-discovery-indigo-border: var(
+    --emenu-discovery-indigo-border
+  );
+  --border-color-discovery-indigo-focus-ring: var(
+    --emenu-discovery-indigo-focus-ring
+  );
 
-.bg-destructive-bg {
-  background-color: var(--emenu-destructive-bg);
-}
+  --background-color-discovery-pink-bg: var(--emenu-discovery-pink-bg);
+  --background-color-discovery-pink-bg-subtle: var(
+    --emenu-discovery-pink-bg-subtle
+  );
+  --text-color-discovery-pink-on-bg: var(--emenu-discovery-pink-on-bg);
+  --text-color-discovery-pink-on-bg-subtle: var(
+    --emenu-discovery-pink-on-bg-subtle
+  );
+  --text-color-discovery-pink-text: var(--emenu-discovery-pink-text);
+  --text-color-discovery-pink-icon: var(--emenu-discovery-pink-icon);
+  --border-color-discovery-pink-border: var(
+    --emenu-discovery-pink-border
+  );
+  --border-color-discovery-pink-focus-ring: var(
+    --emenu-discovery-pink-focus-ring
+  );
 
-.text-destructive-on-bg {
-  color: var(--emenu-destructive-on-bg);
-}
+  --background-color-warning-bg-high: var(--emenu-warning-bg-high);
+  --background-color-destructive-bg-high: var(
+    --emenu-destructive-bg-high
+  );
 
-.bg-warning-bg {
-  background-color: var(--emenu-warning-bg);
-}
+  --border-color-input-legacy: var(--input);
 
-.text-warning-on-bg-subtle {
-  color: var(--emenu-warning-on-bg-subtle);
-}
-
-.bg-warning-bg-high {
-  background-color: var(--emenu-warning-bg-high);
+  --radius-2xsmall: var(--emenu-radius-2xsmall);
+  --radius-xsmall: var(--emenu-radius-xsmall);
+  --radius-small: var(--emenu-radius-small);
+  --radius-medium: var(--emenu-radius-medium);
+  --radius-large: var(--emenu-radius-large);
+  --radius-xlarge: var(--emenu-radius-xlarge);
+  --radius-2xlarge: var(--emenu-radius-2xlarge);
+  --radius-max: var(--emenu-radius-max);
 }
