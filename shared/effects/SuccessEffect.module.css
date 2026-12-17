@@ -1,0 +1,15 @@
+/* The green plume and its softer rim. The motion sets the clip path of each
+   on every frame; until then both are clipped to nothing. The blur is on
+   the wrapper, because a filter on the clipped element blurs before the clip. */
+.plume,
+.rim {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 50% 0 50%);
+}
+
+.rimBlur {
+  position: absolute;
+  inset: 0;
+  filter: blur(7px);
+}

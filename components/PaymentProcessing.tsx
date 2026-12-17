@@ -1,6 +1,7 @@
 import { FlyerLines } from "../shared/backgrounds/FlyerLines";
 import { Coin } from "../shared/coin/Coin";
-import { CoinState, FlyerLineDirection } from "../types";
+import { CoinState } from "../types/coin";
+import { FlyerLineDirection } from "../types/flyerLines";
 
 /**
  * The processing stage: the coin climbs while the lines stream down.

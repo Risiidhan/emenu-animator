@@ -1,0 +1,48 @@
+/* The words block: the layers share one grid cell, top-aligned in it. */
+.words {
+  display: grid;
+  align-content: start;
+  justify-items: inherit;
+  padding-inline: 8px;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  justify-items: inherit;
+  gap: 8px;
+  opacity: 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--heading-size);
+  line-height: var(--heading-line);
+  font-weight: 700;
+}
+
+.body {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* The paid layer is in sight; its heading and amount rise on their own. */
+.paid {
+  opacity: 1;
+}
+
+/* A layer on its way out: the motion fades it from full; without it, it is gone. */
+.leaving {
+  opacity: 0;
+}
+
+.amount {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

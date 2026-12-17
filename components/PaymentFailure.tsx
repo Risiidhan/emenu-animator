@@ -1,7 +1,9 @@
 import { FlyerLines } from "../shared/backgrounds/FlyerLines";
 import { Coin } from "../shared/coin/Coin";
 import { ResultMark } from "../shared/marks/ResultMark";
-import { CoinState, FlyerLineDirection, MarkKind } from "../types";
+import { CoinState } from "../types/coin";
+import { FlyerLineDirection } from "../types/flyerLines";
+import { MarkKind } from "../types/resultMark";
 
 
 export const PaymentFailure = () => {

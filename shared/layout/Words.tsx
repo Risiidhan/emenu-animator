@@ -1,27 +1,69 @@
-import { AnimatePresence, motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+
+import { playWordsLayer } from "../../animationUtils/words/wordsAnimations";
+import { AnimationType } from "../../types/animator";
+
+import styles from "./Words.module.css";
 
 type Props = {
+  animationType: AnimationType;
   title: string;
   description?: ReactNode;
 };
 
-const SWAP_OUT_SECONDS = 0.16;
-const SWAP_IN_SECONDS = 0.25;
+type Layer = Props;
 
-/** The title and description under the hero. They swap in place when the title changes. */
-export const Words = ({ title, description }: Props) => {
+/**
+ * The title and description under the hero. When the stage changes the old
+ * words stay in place, out of sight and out of reach, as the motion fades
+ * them out and the new ones rise in the same cell (the block never moves).
+ * Each layer plays its own motion: it rises in as its stage begins, or
+ * fades out when it is the one that left.
+ */
+export const Words = (props: Props) => {
+  const [tracked, setTracked] = useState<Layer>(props);
+  const [leaving, setLeaving] = useState<Layer | null>(null);
+
+  if (tracked.animationType !== props.animationType) {
+    setLeaving(tracked);
+    setTracked(props);
+  } else if (tracked.title !== props.title || tracked.description !== props.description) {
+    setTracked(props);
+  }
+
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={title}
-        style={{ textAlign: "center" }}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0, transition: { duration: SWAP_IN_SECONDS } }}
-        exit={{ opacity: 0, transition: { duration: SWAP_OUT_SECONDS } }}>
-        <h1>{title}</h1>
-        {description && <p>{description}</p>}
-      </motion.div>
-    </AnimatePresence>
+    <div className={styles.words}>
+      {leaving && <WordsLayer {...leaving} leavingTo={props.animationType} />}
+      <WordsLayer {...props} />
+    </div>
+  );
+};
+
+/** `leavingTo` is the stage that has taken over, when this layer is the old words on their way out. */
+const WordsLayer = ({ animationType, title, description, leavingTo }: Layer & { leavingTo?: AnimationType }) => {
+  const layer = useRef<HTMLDivElement>(null);
+  const paid = animationType === AnimationType.PAYMENT_SUCCESS;
+  const leaving = leavingTo !== undefined;
+
+  useLayoutEffect(() => {
+    if (!layer.current) return;
+    return playWordsLayer(layer.current, animationType, leavingTo);
+  }, [animationType, leavingTo]);
+
+  return (
+    <div
+      ref={layer}
+      className={`${styles.layer} ${paid ? styles.paid : ""} ${leaving ? styles.leaving : ""}`}
+      aria-hidden={leaving || undefined}
+      inert={leaving}>
+      <h1 data-part={paid ? "paidHeading" : undefined} className={`${styles.heading} ${paid ? "text-on-strong" : "text-strong"}`}>
+        {title}
+      </h1>
+      {description && (
+        <div data-part={paid ? "paidAmount" : undefined} className={paid ? `${styles.amount} text-on-strong` : `${styles.body} text-subtle`}>
+          {description}
+        </div>
+      )}
+    </div>
   );
 };
