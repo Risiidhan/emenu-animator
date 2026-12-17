@@ -1,10 +1,9 @@
 /*
- * The eMenu DLS classes this library uses, with the same names the eMenu
- * apps use. Only the classes in use are here; add one when a component
- * needs it.
+ * The eMenu DLS classes this library uses: the same names the eMenu apps'
+ * theme gives the semantic tokens. The apps generate them with Tailwind;
+ * this library has no Tailwind, so the ones in use are written out here.
+ * Add a class when a component needs it.
  */
-@import "./tokens.css";
-
 .bg-canvas {
   background-color: var(--emenu-bg-canvas);
 }
