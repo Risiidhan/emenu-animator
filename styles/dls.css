@@ -1,0 +1,78 @@
+/*
+ * The eMenu DLS classes this library uses, with the same names the eMenu
+ * apps use. Only the classes in use are here; add one when a component
+ * needs it.
+ */
+@import "./tokens.css";
+
+.bg-canvas {
+  background-color: var(--emenu-bg-canvas);
+}
+
+.text-strong {
+  color: var(--emenu-text-strong);
+}
+
+.text-default {
+  color: var(--emenu-text-default);
+}
+
+.text-subtle {
+  color: var(--emenu-text-subtle);
+}
+
+.text-faint {
+  color: var(--emenu-text-faint);
+}
+
+.text-placeholder {
+  color: var(--emenu-text-placeholder);
+}
+
+.text-on-strong {
+  color: var(--emenu-text-on-strong);
+}
+
+.border-default {
+  border-color: var(--emenu-border-default);
+}
+
+.border-input {
+  border-color: var(--emenu-border-input);
+}
+
+.bg-success-bg {
+  background-color: var(--emenu-success-bg);
+}
+
+.bg-success-bg-subtle {
+  background-color: var(--emenu-success-bg-subtle);
+}
+
+.text-success-icon {
+  color: var(--emenu-success-icon);
+}
+
+.border-success-border {
+  border-color: var(--emenu-success-border);
+}
+
+.bg-destructive-bg {
+  background-color: var(--emenu-destructive-bg);
+}
+
+.text-destructive-on-bg {
+  color: var(--emenu-destructive-on-bg);
+}
+
+.bg-warning-bg {
+  background-color: var(--emenu-warning-bg);
+}
+
+.text-warning-on-bg-subtle {
+  color: var(--emenu-warning-on-bg-subtle);
+}
+
+.bg-warning-bg-high {
+  background-color: var(--emenu-warning-bg-high);
+}
