@@ -1,0 +1,163 @@
+:root {
+  --emenu-bg-canvas: var(--emenu-neutral-000);
+  --emenu-bg-raised: var(--emenu-neutral-000);
+  --emenu-bg-faint: var(--emenu-neutral-025);
+  --emenu-bg-subtle: var(--emenu-neutral-050);
+  --emenu-bg-hover: var(--emenu-neutral-050);
+  --emenu-bg-pressed: var(--emenu-neutral-100);
+  --emenu-bg-selected: var(--emenu-neutral-100);
+  --emenu-bg-disabled: var(--emenu-neutral-100);
+  --emenu-bg-strong: var(--emenu-neutral-800);
+  --emenu-bg-strong-hover: var(--emenu-neutral-1000);
+  --emenu-bg-skeleton: var(--emenu-neutral-100);
+  --emenu-bg-skeleton-highlight: var(--emenu-neutral-050);
+
+  --emenu-text-strong: var(--emenu-neutral-1200);
+  --emenu-text-default: var(--emenu-neutral-900);
+  --emenu-text-subtle: var(--emenu-neutral-700);
+  --emenu-text-faint: var(--emenu-neutral-600);
+  --emenu-text-placeholder: var(--emenu-neutral-500);
+  --emenu-text-disabled: var(--emenu-neutral-400);
+  --emenu-text-strong-pressed: var(--emenu-neutral-600);
+  --emenu-text-on-strong: var(--emenu-neutral-000);
+
+  --emenu-border-default: var(--emenu-neutral-200);
+  --emenu-border-subtle: var(--emenu-neutral-100);
+  --emenu-border-disabled: var(--emenu-neutral-100);
+  --emenu-border-input: var(--emenu-neutral-400);
+  --emenu-border-strong: var(--emenu-neutral-800);
+  --emenu-border-strong-hover: var(--emenu-neutral-1000);
+
+  --emenu-icon-default: var(--emenu-neutral-900);
+  --emenu-icon-subtle: var(--emenu-neutral-700);
+  --emenu-icon-disabled: var(--emenu-neutral-400);
+  --emenu-icon-pressed: var(--emenu-neutral-600);
+  --emenu-icon-selected: var(--emenu-neutral-1200);
+  --emenu-icon-on-strong: var(--emenu-neutral-000);
+
+  --emenu-focus-ring: var(--emenu-primary-300);
+
+  --emenu-empty-bg: var(--emenu-neutral-025);
+  --emenu-empty-title: var(--emenu-neutral-900);
+  --emenu-empty-body: var(--emenu-neutral-700);
+  --emenu-empty-icon: var(--emenu-neutral-500);
+
+  --emenu-logo-bg-white: var(--emenu-white);
+  --emenu-logo-bg-black: var(--emenu-black);
+  --emenu-logo-bg-brand: var(--emenu-primary-500);
+
+  --emenu-illustration-soft-1: var(--emenu-primary-150);
+  --emenu-illustration-soft-2: var(--emenu-primary-300);
+  --emenu-illustration-soft-3: var(--emenu-primary-100);
+  --emenu-illustration-soft-4: var(--emenu-primary-050);
+  --emenu-illustration-soft-5: var(--emenu-primary-000);
+  --emenu-illustration-soft-bg: var(--emenu-primary-025);
+  --emenu-illustration-mid-1: var(--emenu-primary-400);
+  --emenu-illustration-mid-2: var(--emenu-primary-500);
+  --emenu-illustration-mid-3: var(--emenu-primary-300);
+  --emenu-illustration-mid-4: var(--emenu-primary-200);
+  --emenu-illustration-mid-5: var(--emenu-primary-100);
+  --emenu-illustration-mid-bg: var(--emenu-primary-025);
+  --emenu-illustration-strong-1: var(--emenu-primary-1000);
+  --emenu-illustration-strong-2: var(--emenu-primary-800);
+  --emenu-illustration-strong-3: var(--emenu-primary-500);
+  --emenu-illustration-strong-4: var(--emenu-primary-150);
+  --emenu-illustration-strong-5: var(--emenu-primary-000);
+  --emenu-illustration-strong-bg: var(--emenu-primary-025);
+
+  --emenu-success-bg: var(--emenu-success-700);
+  --emenu-success-on-bg: var(--emenu-white);
+  --emenu-success-bg-subtle: var(--emenu-success-050);
+  --emenu-success-on-bg-subtle: var(--emenu-success-900);
+  --emenu-success-text: var(--emenu-success-700);
+  --emenu-success-icon: var(--emenu-success-700);
+  --emenu-success-border: var(--emenu-success-200);
+  --emenu-success-focus-ring: var(--emenu-success-600);
+
+  --emenu-destructive-bg: var(--emenu-destructive-700);
+  --emenu-destructive-on-bg: var(--emenu-white);
+  --emenu-destructive-bg-subtle: var(--emenu-destructive-050);
+  --emenu-destructive-on-bg-subtle: var(--emenu-destructive-900);
+  --emenu-destructive-text: var(--emenu-destructive-700);
+  --emenu-destructive-icon: var(--emenu-destructive-700);
+  --emenu-destructive-border: var(--emenu-destructive-200);
+  --emenu-destructive-focus-ring: var(--emenu-destructive-600);
+
+  --emenu-warning-bg: var(--emenu-warning-700);
+  --emenu-warning-on-bg: var(--emenu-white);
+  --emenu-warning-bg-subtle: var(--emenu-warning-050);
+  --emenu-warning-on-bg-subtle: var(--emenu-warning-900);
+  --emenu-warning-text: var(--emenu-warning-700);
+  --emenu-warning-icon: var(--emenu-warning-700);
+  --emenu-warning-border: var(--emenu-warning-200);
+  --emenu-warning-focus-ring: var(--emenu-warning-600);
+
+  --emenu-info-bg: var(--emenu-info-700);
+  --emenu-info-on-bg: var(--emenu-white);
+  --emenu-info-bg-subtle: var(--emenu-info-050);
+  --emenu-info-on-bg-subtle: var(--emenu-info-900);
+  --emenu-info-text: var(--emenu-info-700);
+  --emenu-info-icon: var(--emenu-info-700);
+  --emenu-info-border: var(--emenu-info-200);
+  --emenu-info-focus-ring: var(--emenu-info-600);
+
+  --emenu-discovery-indigo-bg: var(--emenu-discovery-indigo-700);
+  --emenu-discovery-indigo-on-bg: var(--emenu-white);
+  --emenu-discovery-indigo-bg-subtle: var(--emenu-discovery-indigo-050);
+  --emenu-discovery-indigo-on-bg-subtle: var(
+    --emenu-discovery-indigo-900
+  );
+  --emenu-discovery-indigo-text: var(--emenu-discovery-indigo-700);
+  --emenu-discovery-indigo-icon: var(--emenu-discovery-indigo-700);
+  --emenu-discovery-indigo-border: var(--emenu-discovery-indigo-200);
+  --emenu-discovery-indigo-focus-ring: var(--emenu-discovery-indigo-600);
+
+  --emenu-discovery-pink-bg: var(--emenu-discovery-pink-700);
+  --emenu-discovery-pink-on-bg: var(--emenu-white);
+  --emenu-discovery-pink-bg-subtle: var(--emenu-discovery-pink-050);
+  --emenu-discovery-pink-on-bg-subtle: var(--emenu-discovery-pink-900);
+  --emenu-discovery-pink-text: var(--emenu-discovery-pink-700);
+  --emenu-discovery-pink-icon: var(--emenu-discovery-pink-700);
+  --emenu-discovery-pink-border: var(--emenu-discovery-pink-200);
+  --emenu-discovery-pink-focus-ring: var(--emenu-discovery-pink-600);
+
+  --emenu-warning-bg-high: var(--emenu-yellow-300);
+  --emenu-destructive-bg-high: var(--emenu-destructive-600);
+
+  --emenu-font-family-display: "Inter";
+  --emenu-font-family-title: "Inter";
+  --emenu-font-family-body: "Inter";
+  --emenu-font-weight-regular: 400;
+  --emenu-font-weight-medium: 500;
+  --emenu-font-weight-semibold: 600;
+  --emenu-font-weight-bold: 700;
+}
+
+[data-brand="network_international"] {
+  --emenu-font-family-display: "Gotham";
+  --emenu-font-family-title: "Gotham";
+  --emenu-font-family-body: "Gotham";
+
+  --emenu-focus-ring: var(--emenu-network-300);
+
+  --emenu-logo-bg-brand: var(--emenu-network-700);
+
+  --emenu-illustration-soft-1: var(--emenu-network-150);
+  --emenu-illustration-soft-2: var(--emenu-network-300);
+  --emenu-illustration-soft-3: var(--emenu-network-100);
+  --emenu-illustration-soft-4: var(--emenu-network-050);
+  --emenu-illustration-soft-5: var(--emenu-network-000);
+  --emenu-illustration-soft-bg: var(--emenu-network-025);
+  --emenu-illustration-mid-1: var(--emenu-network-400);
+  --emenu-illustration-mid-2: var(--emenu-network-500);
+  --emenu-illustration-mid-3: var(--emenu-network-300);
+  --emenu-illustration-mid-4: var(--emenu-network-200);
+  --emenu-illustration-mid-5: var(--emenu-network-100);
+  --emenu-illustration-mid-bg: var(--emenu-network-025);
+  --emenu-illustration-strong-1: var(--emenu-network-1000);
+  --emenu-illustration-strong-2: var(--emenu-network-800);
+  --emenu-illustration-strong-3: var(--emenu-network-500);
+  --emenu-illustration-strong-4: var(--emenu-network-150);
+  --emenu-illustration-strong-5: var(--emenu-network-000);
+  --emenu-illustration-strong-bg: var(--emenu-network-025);
+}
