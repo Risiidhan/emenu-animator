@@ -21,7 +21,7 @@ export const Preview = () => {
 
   return (
     <>
-      <Animator key={run} animationType={type} label="Preview" {...PREVIEW_CONTENT[type]} />
+      <Animator key={run} component={type} config={PREVIEW_CONTENT[type]} label="Preview" />
       <PreviewControls types={PREVIEW_TYPES} current={type} onPick={setType} onReplay={replay} />
     </>
   );
