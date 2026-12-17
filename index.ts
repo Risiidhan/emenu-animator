@@ -1,3 +1,3 @@
 export { Animator } from "./Animator";
-export { AnimationType } from "./types";
+export { AnimationType, CoinState, FlyerLineDirection, MarkKind } from "./types";
 export type { AnimatorProps, StageContent } from "./types";

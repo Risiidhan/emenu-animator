@@ -1,10 +1,17 @@
 import type { ReactElement } from "react";
 
+import { PaymentFailure } from "./components/PaymentFailure";
+import { PaymentProcessing } from "./components/PaymentProcessing";
+import { PaymentSuccess } from "./components/PaymentSuccess";
 import { AnimationScreen } from "./shared/layout/AnimationScreen";
 import { AnimationType, type AnimatorProps } from "./types";
 
 /** Each animation adds its stages here: the type, and the stage in `components/`. */
-const ComponentToTypeMap: Record<AnimationType, () => ReactElement> = {};
+const ComponentToTypeMap: Record<AnimationType, () => ReactElement> = {
+  [AnimationType.PAYMENT_PROCESSING]: PaymentProcessing,
+  [AnimationType.PAYMENT_SUCCESS]: PaymentSuccess,
+  [AnimationType.PAYMENT_FAILED]: PaymentFailure,
+};
 
 /**
  * Shows the stage that `animationType` names.
