@@ -1,19 +1,17 @@
 import { useState } from "react";
 
-import { AnimationType, Animator } from "..";
+import { Animator, type AnimationType } from "..";
 
-import { PREVIEW_CONTENT } from "./previewContent";
+import { PREVIEW_CONTENT, PREVIEW_TYPES } from "./previewContent";
 import { PreviewControls } from "./PreviewControls";
-
-const TYPES = Object.values(AnimationType) as AnimationType[];
 
 /** Shows the animation and lets you switch its stage, as the API's answer would. */
 export const Preview = () => {
-  const [type, setType] = useState<AnimationType | undefined>(TYPES[0]);
+  const [type, setType] = useState<AnimationType | undefined>(PREVIEW_TYPES[0]);
   const [run, setRun] = useState(0);
 
   const replay = () => {
-    setType(TYPES[0]);
+    setType(PREVIEW_TYPES[0]);
     setRun((count) => count + 1);
   };
 
@@ -24,7 +22,7 @@ export const Preview = () => {
   return (
     <>
       <Animator key={run} animationType={type} label="Preview" {...PREVIEW_CONTENT[type]} />
-      <PreviewControls types={TYPES} current={type} onPick={setType} onReplay={replay} />
+      <PreviewControls types={PREVIEW_TYPES} current={type} onPick={setType} onReplay={replay} />
     </>
   );
 };
