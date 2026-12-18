@@ -1,8 +1,15 @@
+import type { AnimationPlayer } from "../../types/animationPlayer";
 import { CoinState } from "../../types/coin";
 import { createBrowserPlayer } from "../animationPlayer";
-import type { AnimationPlayer } from "../../types/animationPlayer";
-import { COIN_EASE, COIN_MOTION, quiverStreaks, readCoinParts, toShakeFrames, type CoinParts } from "./coinMotion";
 import { playFailCoin, playPaidCoin } from "./coinEndings";
+import {
+  COIN_EASE,
+  COIN_MOTION,
+  quiverStreaks,
+  readCoinParts,
+  toShakeFrames,
+  type CoinParts,
+} from "./coinMotion";
 
 /** How far below the screen the coin starts, and how far it overshoots. */
 const OFFSCREEN_PX = 40;
@@ -172,7 +179,8 @@ type Play = (player: AnimationPlayer, parts: CoinParts) => void;
 const coinAnimations: Record<CoinState, Play | null> = {
   [CoinState.INITIALISE]: null,
   /** The coin shakes and wobbles in place while the payment is confirmed. */
-  [CoinState.STABLE]: (player, parts) => playClimb(player, parts, Math.random),
+  [CoinState.STABLE]: (player, parts) =>
+    playClimb(player, parts, Math.random),
   /** The launch from below, then the climb as the launch ends. */
   [CoinState.RISING]: (player, parts) => {
     playLaunch(player, parts);

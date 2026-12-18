@@ -1,6 +1,9 @@
-import { MarkKind } from "../../types/resultMark";
 import type { AnimationPlayer, Ease } from "../../types/animationPlayer";
-import { createBrowserPlayer, toTransformFrames } from "../animationPlayer";
+import { MarkKind } from "../../types/resultMark";
+import {
+  createBrowserPlayer,
+  toTransformFrames,
+} from "../animationPlayer";
 import { playBurst } from "./burst";
 
 /** Every duration, delay and easing of the tick and the cross, in ms at 1x. */
@@ -34,7 +37,12 @@ const CROSS = {
   disc: { popMs: 420, popTimes: [0, 0.6, 1] },
   draw: { delayMs: 140, ms: 320 },
   /** The mark's small shake, in px: out, back, out, back, rest. */
-  shake: { px: [0, -5, 4, -2, 0], delayMs: 380, durationMs: 360, times: [0, 0.3, 0.55, 0.8, 1] },
+  shake: {
+    px: [0, -5, 4, -2, 0],
+    delayMs: 380,
+    durationMs: 360,
+    times: [0, 0.3, 0.55, 0.8, 1],
+  },
 } as const;
 
 type MarkSpec = {
@@ -52,19 +60,35 @@ type MarkSpec = {
  * size and settles, then the stroke draws itself. Each is held clear by its
  * first frame until its turn.
  */
-const playMark = (player: AnimationPlayer, disc: Element, stroke: Element, { landMs, overshoot, pop, draw }: MarkSpec) => {
-  player.playFrames(disc, toTransformFrames(["scale(0)", `scale(${overshoot})`, "scale(1)"], pop.times), {
-    durationMs: pop.ms,
-    delayMs: landMs,
-    runEase: pop.ease,
-    settle: true,
-  });
-  player.playFrames(stroke, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-    durationMs: draw.ms,
-    delayMs: landMs + draw.delayMs,
-    ease: MARK_EASE.draw,
-    settle: true,
-  });
+const playMark = (
+  player: AnimationPlayer,
+  disc: Element,
+  stroke: Element,
+  { landMs, overshoot, pop, draw }: MarkSpec,
+) => {
+  player.playFrames(
+    disc,
+    toTransformFrames(
+      ["scale(0)", `scale(${overshoot})`, "scale(1)"],
+      pop.times,
+    ),
+    {
+      durationMs: pop.ms,
+      delayMs: landMs,
+      runEase: pop.ease,
+      settle: true,
+    },
+  );
+  player.playFrames(
+    stroke,
+    [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+    {
+      durationMs: draw.ms,
+      delayMs: landMs + draw.delayMs,
+      ease: MARK_EASE.draw,
+      settle: true,
+    },
+  );
 };
 
 /**
@@ -72,12 +96,22 @@ const playMark = (player: AnimationPlayer, disc: Element, stroke: Element, { lan
  * and the burst flies out. Returns the stop that removes burst pieces still
  * in flight.
  */
-const playTick = (player: AnimationPlayer, disc: Element, stroke: Element, shock: Element, burst: SVGGElement) => {
+const playTick = (
+  player: AnimationPlayer,
+  disc: Element,
+  stroke: Element,
+  shock: Element,
+  burst: SVGGElement,
+) => {
   const landMs = TICK.landAfterMs;
   playMark(player, disc, stroke, {
     landMs,
     overshoot: TICK.overshoot,
-    pop: { ms: TICK.disc.popMs, times: TICK.disc.popTimes, ease: MARK_EASE.spring },
+    pop: {
+      ms: TICK.disc.popMs,
+      times: TICK.disc.popTimes,
+      ease: MARK_EASE.spring,
+    },
     draw: TICK.draw,
   });
   // The ring shows from the moment the tick lands and grows once the burst
@@ -93,7 +127,12 @@ const playTick = (player: AnimationPlayer, disc: Element, stroke: Element, shock
       { opacity: 0, transform: "scale(1)", offset: 0 },
       { opacity: 0, transform: "scale(1)", offset: lands },
       { opacity, transform: "scale(1)", offset: lands },
-      { opacity, transform: "scale(1)", offset: grows, ease: MARK_EASE.fade },
+      {
+        opacity,
+        transform: "scale(1)",
+        offset: grows,
+        ease: MARK_EASE.fade,
+      },
       { opacity: 0, transform: `scale(${scale})`, offset: 1 },
     ],
     { durationMs: total, settle: true },
@@ -102,23 +141,37 @@ const playTick = (player: AnimationPlayer, disc: Element, stroke: Element, shock
 };
 
 /** The cross, dash or exclamation: its disc pops, the stroke draws itself, then the mark shakes a little. */
-const playFailureMark = (player: AnimationPlayer, box: Element, disc: Element, stroke: Element) => {
+const playFailureMark = (
+  player: AnimationPlayer,
+  box: Element,
+  disc: Element,
+  stroke: Element,
+) => {
   const landMs = CROSS.landAfterMs;
   const { shake } = CROSS;
   playMark(player, disc, stroke, {
     landMs,
     overshoot: CROSS.overshoot,
-    pop: { ms: CROSS.disc.popMs, times: CROSS.disc.popTimes, ease: MARK_EASE.rise },
+    pop: {
+      ms: CROSS.disc.popMs,
+      times: CROSS.disc.popTimes,
+      ease: MARK_EASE.rise,
+    },
     draw: CROSS.draw,
   });
   player.play(
     box,
     { transform: shake.px.map((px) => `translateX(${px}px)`) },
-    { durationMs: shake.durationMs, delayMs: landMs + shake.delayMs, times: shake.times },
+    {
+      durationMs: shake.durationMs,
+      delayMs: landMs + shake.delayMs,
+      times: shake.times,
+    },
   );
 };
 
-const part = (box: Element, name: string) => box.querySelector(`[data-part="${name}"]`);
+const part = (box: Element, name: string) =>
+  box.querySelector(`[data-part="${name}"]`);
 
 /**
  * Plays the tick, cross, dash or exclamation of `kind` on the mark in `box` as it lands, and
@@ -135,7 +188,14 @@ export const playResultMark = (box: HTMLElement, kind: MarkKind) => {
   } else {
     const shock = part(box, "shock");
     const burst = part(box, "burst");
-    if (shock && burst) stopBurst = playTick(player, disc, stroke, shock, burst as SVGGElement).stop;
+    if (shock && burst)
+      stopBurst = playTick(
+        player,
+        disc,
+        stroke,
+        shock,
+        burst as SVGGElement,
+      ).stop;
   }
   return () => {
     stopBurst();

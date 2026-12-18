@@ -1,7 +1,7 @@
 import type { Variants } from "motion/react";
 
-import { AnimationType } from "../../types/animator";
 import type { AnimationPlayer } from "../../types/animationPlayer";
+import { AnimationType } from "../../types/animator";
 import { createBrowserPlayer } from "../animationPlayer";
 
 /** Things rising in: the words, the amount. */
@@ -11,10 +11,21 @@ const RISE = [0.3, 0.7, 0.2, 1] as const;
 const WORDS = {
   processing: { delayMs: 668, riseMs: 380, distancePx: 10 },
   leave: { ms: 200, ease: "easeIn", successLiftPx: -8 },
-  paid: { delayMs: 1460, riseMs: 420, amountDelayMs: 160, distancePx: 14 },
+  paid: {
+    delayMs: 1460,
+    riseMs: 420,
+    amountDelayMs: 160,
+    distancePx: 14,
+  },
   failure: { delayMs: 2100, riseMs: 380, distancePx: 12 },
 
-  chip: { afterPaidHeadingMs: 700, afterWordsMs: 160, riseMs: 320, distancePx: 10, fromScale: 0.96 },
+  chip: {
+    afterPaidHeadingMs: 700,
+    afterWordsMs: 160,
+    riseMs: 320,
+    distancePx: 10,
+    fromScale: 0.96,
+  },
 } as const;
 
 /** The stages that end like the failure: the coin drops and a mark lands. */
@@ -24,13 +35,25 @@ const FAILURE_LIKE: ReadonlySet<AnimationType> = new Set([
   AnimationType.PAYMENT_CANCELLED,
 ]);
 
-type Rise = { distancePx: number; delayMs: number; riseMs: number; fromScale?: number };
+type Rise = {
+  distancePx: number;
+  delayMs: number;
+  riseMs: number;
+  fromScale?: number;
+};
 
-const rise = (player: AnimationPlayer, element: Element, { distancePx, delayMs, riseMs, fromScale }: Rise) =>
+const rise = (
+  player: AnimationPlayer,
+  element: Element,
+  { distancePx, delayMs, riseMs, fromScale }: Rise,
+) =>
   player.playFrames(
     element,
     [
-      { opacity: 0, transform: `translateY(${distancePx}px)${fromScale === undefined ? "" : ` scale(${fromScale})`}` },
+      {
+        opacity: 0,
+        transform: `translateY(${distancePx}px)${fromScale === undefined ? "" : ` scale(${fromScale})`}`,
+      },
       { opacity: 1, transform: "none" },
     ],
     { durationMs: riseMs, delayMs, ease: RISE, settle: true },
@@ -41,15 +64,28 @@ const rise = (player: AnimationPlayer, element: Element, { distancePx, delayMs, 
  * of `type` rises in as its stage begins; a layer that `leavingTo` another
  * stage fades out instead.
  */
-export const playWordsLayer = (layer: HTMLElement, type: AnimationType, leavingTo?: AnimationType) => {
+export const playWordsLayer = (
+  layer: HTMLElement,
+  type: AnimationType,
+  leavingTo?: AnimationType,
+) => {
   const player = createBrowserPlayer();
   const { processing, leave, paid, failure, chip } = WORDS;
   const chipElement = layer.querySelector('[data-part="chip"]');
   const riseChip = (delayMs: number) => {
-    if (chipElement) rise(player, chipElement, { distancePx: chip.distancePx, delayMs, riseMs: chip.riseMs, fromScale: chip.fromScale });
+    if (chipElement)
+      rise(player, chipElement, {
+        distancePx: chip.distancePx,
+        delayMs,
+        riseMs: chip.riseMs,
+        fromScale: chip.fromScale,
+      });
   };
   if (leavingTo) {
-    const lift = leavingTo === AnimationType.PAYMENT_SUCCESS ? leave.successLiftPx : 0;
+    const lift =
+      leavingTo === AnimationType.PAYMENT_SUCCESS
+        ? leave.successLiftPx
+        : 0;
     player.playFrames(
       layer,
       [
@@ -68,7 +104,11 @@ export const playWordsLayer = (layer: HTMLElement, type: AnimationType, leavingT
     const heading = layer.querySelector('[data-part="paidHeading"]');
     const amount = layer.querySelector('[data-part="paidAmount"]');
     if (heading) rise(player, heading, paid);
-    if (amount) rise(player, amount, { ...paid, delayMs: paid.delayMs + paid.amountDelayMs });
+    if (amount)
+      rise(player, amount, {
+        ...paid,
+        delayMs: paid.delayMs + paid.amountDelayMs,
+      });
     riseChip(paid.delayMs + chip.afterPaidHeadingMs);
   }
   return () => player.stop();

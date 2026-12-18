@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 
-import { clearFlyerLines, playFlyerLines } from "../../animationUtils/flyerLines/flyerLinesAnimations";
+import {
+  clearFlyerLines,
+  playFlyerLines,
+} from "../../animationUtils/flyerLines/flyerLinesAnimations";
 import type { FlyerLineDirection } from "../../types/flyerLines";
 
 type Props = {
@@ -32,7 +35,13 @@ export const FlyerLines = ({ direction }: Props) => {
       ref={field}
       data-direction={direction}
       aria-hidden="true"
-      style={{ position: "absolute", inset: 0, zIndex: -2, overflow: "hidden", pointerEvents: "none" }}
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: -2,
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
     />
   );
 };

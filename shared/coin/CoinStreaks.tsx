@@ -29,9 +29,18 @@ export const CoinStreaks = ({ direction }: Props) => {
   return (
     <div
       data-part={direction === "up" ? "streaksUp" : "streaks"}
-      className={direction === "up" ? `${styles.streaks} ${styles.streaksUp}` : styles.streaks}>
+      className={
+        direction === "up"
+          ? `${styles.streaks} ${styles.streaksUp}`
+          : styles.streaks
+      }>
       {STREAKS[direction].map(([x, height]) => (
-        <i key={x} style={{ "--x": `${x}%`, "--h": `${height}px` } as CSSProperties} />
+        <i
+          key={x}
+          style={
+            { "--x": `${x}%`, "--h": `${height}px` } as CSSProperties
+          }
+        />
       ))}
     </div>
   );

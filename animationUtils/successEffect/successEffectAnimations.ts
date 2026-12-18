@@ -33,7 +33,8 @@ const UNCLIPPED = "none";
 
 /** Where the coin is, in px down from where it began, `elapsedMs` into its flight. */
 const toCoinOffset = (elapsedMs: number, startY: number) => {
-  const { dipMs, goMs, dipPx, away, run, pastTopPx, halfCoinPx } = PLUME.flight;
+  const { dipMs, goMs, dipPx, away, run, pastTopPx, halfCoinPx } =
+    PLUME.flight;
   const totalMs = dipMs + goMs;
   const dipShare = dipMs / totalMs;
   const done = toBezierCurve(run)(clampUnit(elapsedMs / totalMs));
@@ -70,7 +71,10 @@ export const playSuccessEffect = (root: HTMLElement) => {
     ms: dipMs + PLUME.durationMs,
     onUpdate: (elapsedMs) => {
       if (elapsedMs < dipMs - PLUME.leadMs) return;
-      const progress = toProgress(elapsedMs, { fromMs: dipMs, durationMs: PLUME.durationMs });
+      const progress = toProgress(elapsedMs, {
+        fromMs: dipMs,
+        durationMs: PLUME.durationMs,
+      });
       const frame = toPlumeFrame({
         width,
         height,

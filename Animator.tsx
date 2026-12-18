@@ -6,10 +6,17 @@ import { PaymentProcessing } from "./components/PaymentProcessing";
 import { PaymentSuccess } from "./components/PaymentSuccess";
 import { PaymentTimeout } from "./components/PaymentTimeout";
 import { AnimationScreen } from "./shared/layout/AnimationScreen";
-import { AnimationType, type AnimatorProps, type StageProps } from "./types/animator";
+import {
+  AnimationType,
+  type AnimatorProps,
+  type StageProps,
+} from "./types/animator";
 
 /** Each animation adds its stages here: the type, and the stage in `components/`. */
-const ComponentToTypeMap: Record<AnimationType, (props: StageProps) => ReactElement> = {
+const ComponentToTypeMap: Record<
+  AnimationType,
+  (props: StageProps) => ReactElement
+> = {
   [AnimationType.PAYMENT_PROCESSING]: PaymentProcessing,
   [AnimationType.PAYMENT_SUCCESS]: PaymentSuccess,
   [AnimationType.PAYMENT_FAILURE]: PaymentFailure,

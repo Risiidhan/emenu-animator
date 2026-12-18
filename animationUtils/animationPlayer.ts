@@ -1,5 +1,6 @@
 import { animate } from "motion/react";
 
+import { toCssEase, toMotionEase } from "./easing";
 import type {
   Animate,
   AnimationPlayer,
@@ -9,7 +10,6 @@ import type {
   PlayFramesOptions,
   Visibility,
 } from "../types/animationPlayer";
-import { toCssEase, toMotionEase } from "./easing";
 
 /** An element with an inline style, which is all the player writes to. */
 type Styled = Element & {
@@ -240,7 +240,8 @@ const visibility: Visibility = {
   isVisible: () => !document.hidden,
   watch: (listener) => {
     document.addEventListener("visibilitychange", listener);
-    return () => document.removeEventListener("visibilitychange", listener);
+    return () =>
+      document.removeEventListener("visibilitychange", listener);
   },
 };
 

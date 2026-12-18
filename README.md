@@ -6,13 +6,13 @@ The app decides which stage is showing and passes the words. The library draws t
 
 ## Stages
 
-| `AnimationType`      | What plays                                             |
-| -------------------- | ------------------------------------------------------ |
-| `PAYMENT_PROCESSING` | The coin floats while speed lines stream past          |
-| `PAYMENT_SUCCESS`    | The coin flies off and a tick lands, then the words    |
-| `PAYMENT_FAILURE`    | The coin drops and a cross lands                       |
-| `PAYMENT_TIMEOUT`    | The coin drops and an exclamation mark lands           |
-| `PAYMENT_CANCELLED`  | The coin drops and a dash lands                        |
+| `AnimationType`      | What plays                                          |
+| -------------------- | --------------------------------------------------- |
+| `PAYMENT_PROCESSING` | The coin floats while speed lines stream past       |
+| `PAYMENT_SUCCESS`    | The coin flies off and a tick lands, then the words |
+| `PAYMENT_FAILURE`    | The coin drops and a cross lands                    |
+| `PAYMENT_TIMEOUT`    | The coin drops and an exclamation mark lands        |
+| `PAYMENT_CANCELLED`  | The coin drops and a dash lands                     |
 
 Change `component` on the same `Animator` and the coin carries on from where it is; it does not restart.
 
@@ -34,22 +34,22 @@ import { AnimationType, Animator } from "animator";
 
 ### Props
 
-| Prop        | Type              | What it is                                  |
-| ----------- | ----------------- | ------------------------------------------- |
-| `component` | `AnimationType`   | The stage to show                           |
-| `config`    | `AnimationConfig` | The words and slots for that stage          |
+| Prop        | Type              | What it is                                    |
+| ----------- | ----------------- | --------------------------------------------- |
+| `component` | `AnimationType`   | The stage to show                             |
+| `config`    | `AnimationConfig` | The words and slots for that stage            |
 | `label`     | `string`          | The accessible name of the full-screen dialog |
 
 ### `config`
 
 Only `title` is required. Every other entry takes any component of the app's.
 
-| Entry         | Type        | Where it goes                                             |
-| ------------- | ----------- | --------------------------------------------------------- |
-| `title`       | `string`    | The heading under the coin                                |
-| `description` | `ReactNode` | The line under the heading                                |
-| `chip`        | `ReactNode` | Under the words, for example a "You saved" pill           |
-| `top`         | `ReactNode` | The top of the screen, for example an offline banner      |
+| Entry         | Type        | Where it goes                                              |
+| ------------- | ----------- | ---------------------------------------------------------- |
+| `title`       | `string`    | The heading under the coin                                 |
+| `description` | `ReactNode` | The line under the heading                                 |
+| `chip`        | `ReactNode` | Under the words, for example a "You saved" pill            |
+| `top`         | `ReactNode` | The top of the screen, for example an offline banner       |
 | `action`      | `ReactNode` | The bottom of the screen, for example a "Try again" button |
 | `coinSign`    | `ReactNode` | The sign on the coin's face; the dirham sign when left out |
 
@@ -60,7 +60,11 @@ The sign on the coin can change per outlet. Pass SVG content drawn in a 56 × 48
 ```tsx
 const OutletSign = () => <path d="…" />;
 
-<Animator component={component} label="Payment status" config={{ title, coinSign: <OutletSign /> }} />;
+<Animator
+  component={component}
+  label="Payment status"
+  config={{ title, coinSign: <OutletSign /> }}
+/>;
 ```
 
 `DirhamSign` is exported as the default and as a pattern to copy.

@@ -1,6 +1,12 @@
 import type { AnimationPlayer } from "../../types/animationPlayer";
 import { toTransformFrames } from "../animationPlayer";
-import { COIN_ENDING_EASE, FAIL_MOTION, PAID_MOTION, quiverStreaks, type CoinParts } from "./coinMotion";
+import {
+  COIN_ENDING_EASE,
+  FAIL_MOTION,
+  PAID_MOTION,
+  quiverStreaks,
+  type CoinParts,
+} from "./coinMotion";
 
 /** How far past the screen's top edge the coin flies. */
 const PAST_TOP_PX = 80;
@@ -28,8 +34,10 @@ export const playPaidCoin = (
   const dipShare = dipMs / totalMs;
   // Read before anything moves.
   const awayPx =
-    -(lift.getBoundingClientRect().bottom - screen.getBoundingClientRect().top) -
-    PAST_TOP_PX;
+    -(
+      lift.getBoundingClientRect().bottom -
+      screen.getBoundingClientRect().top
+    ) - PAST_TOP_PX;
 
   player.play(
     parts.air,

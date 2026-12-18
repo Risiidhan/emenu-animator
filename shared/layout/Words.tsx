@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
+import styles from "./Words.module.css";
 import { playWordsLayer } from "../../animationUtils/words/wordsAnimations";
 import { AnimationType } from "../../types/animator";
-
-import styles from "./Words.module.css";
 
 type Props = {
   animationType: AnimationType;
@@ -28,20 +27,32 @@ export const Words = (props: Props) => {
   if (tracked.animationType !== props.animationType) {
     setLeaving(tracked);
     setTracked(props);
-  } else if (tracked.title !== props.title || tracked.description !== props.description || tracked.chip !== props.chip) {
+  } else if (
+    tracked.title !== props.title ||
+    tracked.description !== props.description ||
+    tracked.chip !== props.chip
+  ) {
     setTracked(props);
   }
 
   return (
     <div className={styles.words}>
-      {leaving && <WordsLayer {...leaving} leavingTo={props.animationType} />}
+      {leaving && (
+        <WordsLayer {...leaving} leavingTo={props.animationType} />
+      )}
       <WordsLayer {...props} />
     </div>
   );
 };
 
 /** `leavingTo` is the stage that has taken over, when this layer is the old words on their way out. */
-const WordsLayer = ({ animationType, title, description, chip, leavingTo }: Layer & { leavingTo?: AnimationType }) => {
+const WordsLayer = ({
+  animationType,
+  title,
+  description,
+  chip,
+  leavingTo,
+}: Layer & { leavingTo?: AnimationType }) => {
   const layer = useRef<HTMLDivElement>(null);
   const paid = animationType === AnimationType.PAYMENT_SUCCESS;
   const leaving = leavingTo !== undefined;
@@ -57,19 +68,28 @@ const WordsLayer = ({ animationType, title, description, chip, leavingTo }: Laye
       className={`${styles.layer} relative ${paid ? styles.paid : ""} ${leaving ? styles.leaving : ""}`}
       aria-hidden={leaving || undefined}
       inert={leaving}>
-        
-      <h1 data-part={paid ? "paidHeading" : undefined} className={`${styles.heading} ${paid ? "text-on-strong" : "text-strong"}`}>
+      <h1
+        data-part={paid ? "paidHeading" : undefined}
+        className={`${styles.heading} ${paid ? "text-on-strong" : "text-strong"}`}>
         {title}
       </h1>
 
       {description && (
-        <div data-part={paid ? "paidAmount" : undefined} className={paid ? `${styles.amount} text-on-strong` : `${styles.body} text-subtle`}>
+        <div
+          data-part={paid ? "paidAmount" : undefined}
+          className={
+            paid
+              ? `${styles.amount} text-on-strong`
+              : `${styles.body} text-subtle`
+          }>
           {description}
         </div>
       )}
       {/* Hangs under the words, out of the layout, so nothing shifts for it. */}
       {chip && (
-        <div data-part="chip" className="absolute inset-x-0 top-full mt-3 flex justify-center">
+        <div
+          data-part="chip"
+          className="absolute inset-x-0 top-full mt-3 flex justify-center">
           {chip}
         </div>
       )}

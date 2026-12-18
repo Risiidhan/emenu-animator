@@ -1,7 +1,15 @@
+import type {
+  AnimationPlayer,
+  Controls,
+} from "../../types/animationPlayer";
 import { FlyerLineDirection } from "../../types/flyerLines";
-import type { AnimationPlayer, Controls } from "../../types/animationPlayer";
 import { createBrowserPlayer } from "../animationPlayer";
-import { toSpeedLineFrames, toSpeedLines, type SpeedLineDirection, type SpeedLine } from "./speedLines";
+import {
+  toSpeedLineFrames,
+  toSpeedLines,
+  type SpeedLineDirection,
+  type SpeedLine,
+} from "./speedLines";
 
 /** The four neutral greys a line is drawn in, by tone, as Tailwind classes. */
 const TONES = {
@@ -91,7 +99,11 @@ const FLYER_LINES = {
   /** The launch's rate slows to steady over this long. */
   slowMs: 1380,
   /** On failure: the lines rushing down go, then new ones rush up. */
-  failure: { downEndsAfterMs: 120, upStartsAfterMs: 840, upEndsAfterMs: 600 },
+  failure: {
+    downEndsAfterMs: 120,
+    upStartsAfterMs: 840,
+    upEndsAfterMs: 600,
+  },
 } as const;
 
 /** The lines the previous direction let go of, by field, for the next to take on. */
@@ -113,21 +125,38 @@ const setRate = (lines: SpeedLines, rate: number) =>
   lines.controls.forEach((controls) => (controls.speed = rate));
 
 /** Slows the lines from `fromRate` to steady over `ms`: quick at first, then easing off. */
-const slowToSteady = (player: AnimationPlayer, lines: SpeedLines, fromRate: number, ms: number) => {
+const slowToSteady = (
+  player: AnimationPlayer,
+  lines: SpeedLines,
+  fromRate: number,
+  ms: number,
+) => {
   const { steadyRate } = FLYER_LINES;
   if (fromRate <= steadyRate) return;
   player.clock({
     ms,
     onUpdate: (elapsedMs) =>
-      setRate(lines, steadyRate + (fromRate - steadyRate) * (1 - (elapsedMs / ms) ** 2)),
+      setRate(
+        lines,
+        steadyRate +
+          (fromRate - steadyRate) * (1 - (elapsedMs / ms) ** 2),
+      ),
     onComplete: () => setRate(lines, steadyRate),
   });
 };
 
 /** Fades the lines out `afterMs` from now, then removes them. */
-const endLines = (player: AnimationPlayer, lines: SpeedLines, afterMs: number) =>
+const endLines = (
+  player: AnimationPlayer,
+  lines: SpeedLines,
+  afterMs: number,
+) =>
   player
-    .play(lines.layer, { opacity: [1, 0] }, { durationMs: FLYER_LINES.outMs, delayMs: afterMs })
+    .play(
+      lines.layer,
+      { opacity: [1, 0] },
+      { durationMs: FLYER_LINES.outMs, delayMs: afterMs },
+    )
     .finished.then(() => {
       if (!player.stopped) removeLines(lines);
     });
@@ -141,11 +170,21 @@ const after = (player: AnimationPlayer, ms: number, begin: () => void) =>
  * and slow to steady. Runs until stopped, when they are let go for the
  * next direction to carry on.
  */
-const playClimbing = (player: AnimationPlayer, field: HTMLElement, made: SpeedLines[]) => {
+const playClimbing = (
+  player: AnimationPlayer,
+  field: HTMLElement,
+  made: SpeedLines[],
+) => {
   const { startAfterMs, launchRate, slowMs } = FLYER_LINES;
   clearFlyerLines(field);
   after(player, startAfterMs, () => {
-    const lines = addSpeedLines({ player, field, random: Math.random, direction: "down", rate: launchRate });
+    const lines = addSpeedLines({
+      player,
+      field,
+      random: Math.random,
+      direction: "down",
+      rate: launchRate,
+    });
     made.push(lines);
     slowToSteady(player, lines, launchRate, slowMs);
   });
@@ -155,19 +194,41 @@ const playClimbing = (player: AnimationPlayer, field: HTMLElement, made: SpeedLi
  * Lines for a falling coin: the ones rushing down carry on, slow and go;
  * as the coin falls new ones turn and rush up, then go too.
  */
-const playFalling = (player: AnimationPlayer, field: HTMLElement, made: SpeedLines[]) => {
+const playFalling = (
+  player: AnimationPlayer,
+  field: HTMLElement,
+  made: SpeedLines[],
+) => {
   const { steadyRate, outMs, failure } = FLYER_LINES;
   const taken = released.get(field);
   released.delete(field);
   taken?.controls.forEach((controls) => player.adopt(controls));
   const down =
-    taken ?? addSpeedLines({ player, field, random: Math.random, direction: "down", rate: steadyRate });
+    taken ??
+    addSpeedLines({
+      player,
+      field,
+      random: Math.random,
+      direction: "down",
+      rate: steadyRate,
+    });
   made.push(down);
-  slowToSteady(player, down, down.controls[0]?.speed ?? steadyRate, failure.downEndsAfterMs + outMs);
+  slowToSteady(
+    player,
+    down,
+    down.controls[0]?.speed ?? steadyRate,
+    failure.downEndsAfterMs + outMs,
+  );
   endLines(player, down, failure.downEndsAfterMs);
 
   after(player, failure.upStartsAfterMs, () => {
-    const up = addSpeedLines({ player, field, random: Math.random, direction: "up", rate: steadyRate });
+    const up = addSpeedLines({
+      player,
+      field,
+      random: Math.random,
+      direction: "up",
+      rate: steadyRate,
+    });
     made.push(up);
     endLines(player, up, failure.upEndsAfterMs);
   });
@@ -179,7 +240,10 @@ const playFalling = (player: AnimationPlayer, field: HTMLElement, made: SpeedLin
  * direction carries them on without a break; `clearFlyerLines` removes them
  * when the field goes.
  */
-export const playFlyerLines = (field: HTMLElement, direction: FlyerLineDirection) => {
+export const playFlyerLines = (
+  field: HTMLElement,
+  direction: FlyerLineDirection,
+) => {
   const player = createBrowserPlayer();
   const made: SpeedLines[] = [];
   const climbing = direction === FlyerLineDirection.UP_DOWN;

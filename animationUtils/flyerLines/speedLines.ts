@@ -109,8 +109,7 @@ export const toSpeedLineFrames = (
   screenHeight: number,
   direction: SpeedLineDirection = "down",
 ): Frame[] => {
-  const [start, fadedIn, fadingOut, end] =
-    SPEED_FIELD.fadeTimes;
+  const [start, fadedIn, fadingOut, end] = SPEED_FIELD.fadeTimes;
   const [from, to] =
     direction === "up"
       ? [screenHeight, -height]

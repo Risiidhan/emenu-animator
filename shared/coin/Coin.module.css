@@ -162,5 +162,9 @@
   margin-inline: auto;
   border-radius: 50%;
   opacity: 0;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--emenu-text-strong) 20%, transparent), transparent);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--emenu-text-strong) 20%, transparent),
+    transparent
+  );
 }

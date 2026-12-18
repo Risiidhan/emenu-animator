@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 
+import styles from "./ResultMark.module.css";
 import { playResultMark } from "../../animationUtils/resultMark/resultMarkAnimations";
 import { MarkKind } from "../../types/resultMark";
-
-import styles from "./ResultMark.module.css";
 
 type Props = {
   kind: MarkKind;
@@ -12,8 +11,14 @@ type Props = {
 /** Each mark's disc and ink, as classes. */
 const COLOURS: Record<MarkKind, { disc: string; ink: string }> = {
   [MarkKind.TICK]: { disc: "bg-canvas", ink: "text-success-icon" },
-  [MarkKind.CROSS]: { disc: "bg-destructive-bg", ink: "text-destructive-on-bg" },
-  [MarkKind.EXCLAMATION]: { disc: "bg-warning-bg-subtle", ink: "text-warning-on-bg-subtle" },
+  [MarkKind.CROSS]: {
+    disc: "bg-destructive-bg",
+    ink: "text-destructive-on-bg",
+  },
+  [MarkKind.EXCLAMATION]: {
+    disc: "bg-warning-bg-subtle",
+    ink: "text-warning-on-bg-subtle",
+  },
   [MarkKind.DASH]: { disc: "bg-subtle", ink: "text-subtle" },
 };
 
@@ -28,13 +33,17 @@ export const ResultMark = ({ kind }: Props) => {
   }, [kind]);
 
   return (
-    <div
-      ref={box}
-      aria-hidden="true"
-      className={styles.box}>
+    <div ref={box} aria-hidden="true" className={styles.box}>
       <div className={styles.slot}>
         <div data-part="markDisc" className={`${styles.disc} ${disc}`} />
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" focusable="false" className={`${styles.svg} ${ink}`}>
+        <svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          focusable="false"
+          className={`${styles.svg} ${ink}`}>
           {kind === MarkKind.TICK ? <Tick /> : <Stroke kind={kind} />}
         </svg>
       </div>
@@ -57,7 +66,13 @@ const Tick = () => {
         className="stroke-success-bg-subtle"
         style={{ transformBox: "fill-box", transformOrigin: "center" }}
       />
-      <path data-part="markStroke" className={styles.stroke} d="M13.5 20.5 L18 25 L26.5 15.5" strokeWidth="2.6" pathLength={1} />
+      <path
+        data-part="markStroke"
+        className={styles.stroke}
+        d="M13.5 20.5 L18 25 L26.5 15.5"
+        strokeWidth="2.6"
+        pathLength={1}
+      />
     </>
   );
 };
@@ -70,5 +85,13 @@ const STROKES = {
 } as const;
 
 const Stroke = ({ kind }: { kind: Exclude<MarkKind, MarkKind.TICK> }) => {
-  return <path data-part="markStroke" className={styles.stroke} d={STROKES[kind]} strokeWidth="2.4" pathLength={1} />;
+  return (
+    <path
+      data-part="markStroke"
+      className={styles.stroke}
+      d={STROKES[kind]}
+      strokeWidth="2.4"
+      pathLength={1}
+    />
+  );
 };

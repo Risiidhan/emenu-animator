@@ -48,7 +48,12 @@ export const toProgress = (
 ) => clampUnit((elapsedMs - fromMs) / durationMs);
 
 /** A cubic bezier curve, as CSS writes it, as a function of progress, 0 to 1. */
-export const toBezierCurve = ([x1, y1, x2, y2]: readonly [number, number, number, number]) => {
+export const toBezierCurve = ([x1, y1, x2, y2]: readonly [
+  number,
+  number,
+  number,
+  number,
+]) => {
   const at = (t: number, a: number, b: number) =>
     3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t ** 2 * b + t ** 3;
   return (x: number) => {

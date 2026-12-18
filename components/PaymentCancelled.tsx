@@ -6,7 +6,6 @@ import { CoinState } from "../types/coin";
 import { FlyerLineDirection } from "../types/flyerLines";
 import { MarkKind } from "../types/resultMark";
 
-
 export const PaymentCancelled = ({ coinSign }: StageProps) => {
   return (
     <>

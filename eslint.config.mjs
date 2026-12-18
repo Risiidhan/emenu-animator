@@ -12,6 +12,7 @@ const eslintConfig = [
   globalIgnores([
     "node_modules/",
     "dist/",
+    "preview/",
     ".git/",
     ".github/",
     ".vscode/",
