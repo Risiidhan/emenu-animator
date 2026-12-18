@@ -13,6 +13,7 @@ type Props = {
   label: string;
   title: string;
   description?: ReactNode;
+  chip?: ReactNode;
   top?: ReactNode;
   action?: ReactNode;
   /** The stage's parts: the hero, its background and its effects. */
@@ -20,16 +21,19 @@ type Props = {
 };
 
 /** The frame every animation is drawn in: fixed places for each part. */
-export const AnimationScreen = ({ animationType, label, title, description, top, action, children }: Props) => {
+export const AnimationScreen = ({ animationType, label, title, description, chip, top, action, children }: Props) => {
   const ref = useDialogA11y<HTMLDivElement>(title);
 
   return (
     <div ref={ref} data-animation-screen="" role="dialog" aria-modal="true" aria-label={label} className={`${styles.screen} bg-canvas text-default`}>
       {top && <div className={styles.top}>{top}</div>}
+
       <div className={styles.column}>
         {/* Hero parts stack in one cell; full-screen parts place themselves against the screen. */}
         <div className={styles.hero}>{children}</div>
-        <Words animationType={animationType} title={title} description={description} />
+
+        <Words animationType={animationType} title={title} description={description} chip={chip} />
+ 
       </div>
       {action && (
         <motion.div

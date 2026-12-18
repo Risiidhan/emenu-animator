@@ -1,28 +1,28 @@
-import type { AnimationType } from "..";
+import type { PreviewScenario } from "./previewContent";
 
 type Props = {
-  types: AnimationType[];
-  current: AnimationType;
-  onPick: (type: AnimationType) => void;
+  scenarios: PreviewScenario[];
+  current: PreviewScenario;
+  onPick: (scenario: PreviewScenario) => void;
   onReplay: () => void;
 };
 
-/** The stage picker that floats over the animation. */
-export const PreviewControls = ({ types, current, onPick, onReplay }: Props) => {
+/** The screen picker that floats over the animation. */
+export const PreviewControls = ({ scenarios, current, onPick, onReplay }: Props) => {
   return (
     <div
       style={{
         position: "fixed",
-        top: 8,
+        top: 64,
         right: 8,
         zIndex: 10,
         display: "flex",
         flexDirection: "column",
         gap: 4,
       }}>
-      {types.map((type) => (
-        <button key={type} type="button" aria-pressed={type === current} onClick={() => onPick(type)}>
-          {type}
+      {scenarios.map((scenario) => (
+        <button key={scenario.name} type="button" aria-pressed={scenario === current} onClick={() => onPick(scenario)}>
+          {scenario.name}
         </button>
       ))}
       <button type="button" onClick={onReplay}>

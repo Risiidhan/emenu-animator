@@ -1,8 +1,10 @@
 import type { ReactElement } from "react";
 
+import { PaymentCancelled } from "./components/PaymentCancelled";
 import { PaymentFailure } from "./components/PaymentFailure";
 import { PaymentProcessing } from "./components/PaymentProcessing";
 import { PaymentSuccess } from "./components/PaymentSuccess";
+import { PaymentTimeout } from "./components/PaymentTimeout";
 import { AnimationScreen } from "./shared/layout/AnimationScreen";
 import { AnimationType, type AnimatorProps } from "./types/animator";
 
@@ -11,6 +13,8 @@ const ComponentToTypeMap: Record<AnimationType, () => ReactElement> = {
   [AnimationType.PAYMENT_PROCESSING]: PaymentProcessing,
   [AnimationType.PAYMENT_SUCCESS]: PaymentSuccess,
   [AnimationType.PAYMENT_FAILURE]: PaymentFailure,
+  [AnimationType.PAYMENT_TIMEOUT]: PaymentTimeout,
+  [AnimationType.PAYMENT_CANCELLED]: PaymentCancelled,
 };
 
 /**

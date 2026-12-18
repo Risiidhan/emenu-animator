@@ -9,6 +9,7 @@ type Props = {
   animationType: AnimationType;
   title: string;
   description?: ReactNode;
+  chip?: ReactNode;
 };
 
 type Layer = Props;
@@ -27,7 +28,7 @@ export const Words = (props: Props) => {
   if (tracked.animationType !== props.animationType) {
     setLeaving(tracked);
     setTracked(props);
-  } else if (tracked.title !== props.title || tracked.description !== props.description) {
+  } else if (tracked.title !== props.title || tracked.description !== props.description || tracked.chip !== props.chip) {
     setTracked(props);
   }
 
@@ -40,7 +41,7 @@ export const Words = (props: Props) => {
 };
 
 /** `leavingTo` is the stage that has taken over, when this layer is the old words on their way out. */
-const WordsLayer = ({ animationType, title, description, leavingTo }: Layer & { leavingTo?: AnimationType }) => {
+const WordsLayer = ({ animationType, title, description, chip, leavingTo }: Layer & { leavingTo?: AnimationType }) => {
   const layer = useRef<HTMLDivElement>(null);
   const paid = animationType === AnimationType.PAYMENT_SUCCESS;
   const leaving = leavingTo !== undefined;
@@ -53,15 +54,23 @@ const WordsLayer = ({ animationType, title, description, leavingTo }: Layer & { 
   return (
     <div
       ref={layer}
-      className={`${styles.layer} ${paid ? styles.paid : ""} ${leaving ? styles.leaving : ""}`}
+      className={`${styles.layer} relative ${paid ? styles.paid : ""} ${leaving ? styles.leaving : ""}`}
       aria-hidden={leaving || undefined}
       inert={leaving}>
+        
       <h1 data-part={paid ? "paidHeading" : undefined} className={`${styles.heading} ${paid ? "text-on-strong" : "text-strong"}`}>
         {title}
       </h1>
+
       {description && (
         <div data-part={paid ? "paidAmount" : undefined} className={paid ? `${styles.amount} text-on-strong` : `${styles.body} text-subtle`}>
           {description}
+        </div>
+      )}
+      {/* Hangs under the words, out of the layout, so nothing shifts for it. */}
+      {chip && (
+        <div data-part="chip" className="absolute inset-x-0 top-full mt-3 flex justify-center">
+          {chip}
         </div>
       )}
     </div>

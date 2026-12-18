@@ -17,7 +17,16 @@ const WORDS = {
   paid: { delayMs: 1460, riseMs: 420, amountDelayMs: 160, distancePx: 14 },
   /** The failure's words, and its button, rise once the cross has landed (1580 ms), a beat later. */
   failure: { delayMs: 2100, riseMs: 380, distancePx: 12 },
+  /** The app's chip rises last: on the success once the amount is in (2560 ms), otherwise a beat after the words. */
+  chip: { paidDelayMs: 2560, afterWordsMs: 160, riseMs: 420, distancePx: 6 },
 } as const;
+
+/** The stages that end like the failure: the coin drops and a mark lands. */
+const FAILURE_LIKE: ReadonlySet<AnimationType> = new Set([
+  AnimationType.PAYMENT_FAILURE,
+  AnimationType.PAYMENT_TIMEOUT,
+  AnimationType.PAYMENT_CANCELLED,
+]);
 
 type Rise = { distancePx: number; delayMs: number; riseMs: number };
 
@@ -39,7 +48,11 @@ const rise = (player: AnimationPlayer, element: Element, { distancePx, delayMs, 
  */
 export const playWordsLayer = (layer: HTMLElement, type: AnimationType, leavingTo?: AnimationType) => {
   const player = createBrowserPlayer();
-  const { processing, leave, paid, failure } = WORDS;
+  const { processing, leave, paid, failure, chip } = WORDS;
+  const chipElement = layer.querySelector('[data-part="chip"]');
+  const riseChip = (delayMs: number) => {
+    if (chipElement) rise(player, chipElement, { distancePx: chip.distancePx, delayMs, riseMs: chip.riseMs });
+  };
   if (leavingTo) {
     const lift = leavingTo === AnimationType.PAYMENT_SUCCESS ? leave.successLiftPx : 0;
     player.playFrames(
@@ -52,13 +65,16 @@ export const playWordsLayer = (layer: HTMLElement, type: AnimationType, leavingT
     );
   } else if (type === AnimationType.PAYMENT_PROCESSING) {
     rise(player, layer, processing);
-  } else if (type === AnimationType.PAYMENT_FAILURE) {
+    riseChip(processing.delayMs + chip.afterWordsMs);
+  } else if (FAILURE_LIKE.has(type)) {
     rise(player, layer, failure);
+    riseChip(failure.delayMs + chip.afterWordsMs);
   } else {
     const heading = layer.querySelector('[data-part="paidHeading"]');
     const amount = layer.querySelector('[data-part="paidAmount"]');
     if (heading) rise(player, heading, paid);
     if (amount) rise(player, amount, { ...paid, delayMs: paid.delayMs + paid.amountDelayMs });
+    riseChip(chip.paidDelayMs);
   }
   return () => player.stop();
 };

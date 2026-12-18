@@ -28,7 +28,7 @@ const TICK = {
 } as const;
 
 const CROSS = {
-  /** The cross lands once the coin has fallen: its wobble, its fall, then a beat. */
+  /** The cross, dash and exclamation land once the coin has fallen: its wobble, its fall, then a beat. */
   landAfterMs: 1580,
   overshoot: 1.06,
   disc: { popMs: 420, popTimes: [0, 0.6, 1] },
@@ -101,8 +101,8 @@ const playTick = (player: AnimationPlayer, disc: Element, stroke: Element, shock
   return playBurst(player, burst, landMs + TICK.burstDelayMs);
 };
 
-/** The cross: its red disc pops, the cross draws itself, then the mark shakes a little. */
-const playCross = (player: AnimationPlayer, box: Element, disc: Element, stroke: Element) => {
+/** The cross, dash or exclamation: its disc pops, the stroke draws itself, then the mark shakes a little. */
+const playFailureMark = (player: AnimationPlayer, box: Element, disc: Element, stroke: Element) => {
   const landMs = CROSS.landAfterMs;
   const { shake } = CROSS;
   playMark(player, disc, stroke, {
@@ -121,7 +121,7 @@ const playCross = (player: AnimationPlayer, box: Element, disc: Element, stroke:
 const part = (box: Element, name: string) => box.querySelector(`[data-part="${name}"]`);
 
 /**
- * Plays the tick or the cross of `kind` on the mark in `box` as it lands, and
+ * Plays the tick, cross, dash or exclamation of `kind` on the mark in `box` as it lands, and
  * returns what stops it.
  */
 export const playResultMark = (box: HTMLElement, kind: MarkKind) => {
@@ -130,8 +130,8 @@ export const playResultMark = (box: HTMLElement, kind: MarkKind) => {
   if (!disc || !stroke) return () => undefined;
   const player = createBrowserPlayer();
   let stopBurst = () => {};
-  if (kind === MarkKind.CROSS) {
-    playCross(player, box, disc, stroke);
+  if (kind !== MarkKind.TICK) {
+    playFailureMark(player, box, disc, stroke);
   } else {
     const shock = part(box, "shock");
     const burst = part(box, "burst");
