@@ -9,13 +9,17 @@ export enum AnimationType {
   PAYMENT_CANCELLED = "payment_cancelled",
 }
 
+/** The words and slots for the stage that is showing. Every slot takes any component of the app's. */
 export type AnimationConfig = {
   title: string;
   description?: ReactNode;
   chip?: ReactNode;
   top?: ReactNode;
   action?: ReactNode;
+  coinSign?: ReactNode;
 };
+
+export type StageProps = Pick<AnimationConfig, "coinSign">;
 
 export type AnimatorProps = {
   component: AnimationType;

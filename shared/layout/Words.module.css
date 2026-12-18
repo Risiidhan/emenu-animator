@@ -8,6 +8,8 @@
 
 .layer {
   grid-area: 1 / 1;
+  /* Its own height, not the taller layer's it shares the cell with, so what hangs under it stays close. */
+  align-self: start;
   display: grid;
   align-content: start;
   justify-items: inherit;

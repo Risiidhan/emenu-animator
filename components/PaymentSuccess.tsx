@@ -2,6 +2,7 @@ import { FlyerLines } from "../shared/backgrounds/FlyerLines";
 import { Coin } from "../shared/coin/Coin";
 import { SuccessEffect } from "../shared/effects/SuccessEffect";
 import { ResultMark } from "../shared/marks/ResultMark";
+import type { StageProps } from "../types/animator";
 import { CoinState } from "../types/coin";
 import { FlyerLineDirection } from "../types/flyerLines";
 import { MarkKind } from "../types/resultMark";
@@ -12,12 +13,12 @@ import { MarkKind } from "../types/resultMark";
  * flight, then fade.
  * `Animator` calls this as a plain function, so no hooks in here.
  */
-export const PaymentSuccess = () => {
+export const PaymentSuccess = ({ coinSign }: StageProps) => {
   return (
     <>
       <FlyerLines key="lines" direction={FlyerLineDirection.UP_DOWN} />
       <SuccessEffect key="effect" />
-      <Coin key="coin" state={CoinState.FLY_OFF} />
+      <Coin key="coin" state={CoinState.FLY_OFF} sign={coinSign} />
       <ResultMark key="mark" kind={MarkKind.TICK} />
     </>
   );

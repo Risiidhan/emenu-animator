@@ -6,5 +6,5 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: "preview",
   plugins: [react(), tailwindcss()],
-  server: { port: 5180 },
+  server: { port: 5180, host: true },
 });

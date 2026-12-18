@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { playCoinState } from "../../animationUtils/coin/coinAnimations";
 import { COIN_EDGE_OFFSETS } from "../../animationUtils/coin/coinMotion";
@@ -12,13 +12,14 @@ import { CoinStreaks } from "./CoinStreaks";
 
 type Props = {
   state: CoinState;
+  sign?: ReactNode;
 };
 
 /**
  * The coin in its slot: 112 px of coin in a 220 x 128 box. It draws itself;
  * `playCoinState` moves its layers whenever `state` changes.
  */
-export const Coin = ({ state }: Props) => {
+export const Coin = ({ state, sign }: Props) => {
   const box = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -41,8 +42,8 @@ export const Coin = ({ state }: Props) => {
                   {COIN_EDGE_OFFSETS.map((offset) => (
                     <i key={offset} className={styles.edge} style={{ transform: `translateZ(${offset}px)` }} />
                   ))}
-                  <CoinFace side="front" glint />
-                  <CoinFace side="back" />
+                  <CoinFace side="front" glint sign={sign} />
+                  <CoinFace side="back" sign={sign} />
                 </div>
               </div>
             </div>

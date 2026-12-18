@@ -1,10 +1,10 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 
 import styles from "./Coin.module.css";
-import { DIRHAM_SIGN_PATH } from "./dirhamSignPath";
+import { DirhamSign } from "./DirhamSign";
 import { COIN_HALF_DEPTH } from "../../animationUtils/coin/coinMotion";
 
-// The sign is drawn at 50 px wide in the middle of the 120 px face.
+// The sign, drawn in a 56 x 48 box, sits 50 px wide in the middle of the 120 px face.
 const SIGN_TRANSFORM = `translate(35 ${60 - (24 * 50) / 56}) scale(${50 / 56})`;
 
 const FRONT = `translateZ(${COIN_HALF_DEPTH}px)`;
@@ -12,12 +12,11 @@ const BACK = `rotateY(180deg) translateZ(${COIN_HALF_DEPTH}px)`;
 
 type Props = {
   side: "front" | "back";
-  /** The front's glint, which the climb sweeps over the face. */
   glint?: boolean;
+  sign?: ReactNode;
 };
 
-/** One face of the coin: its rim, its field and the embossed dirham sign. */
-export const CoinFace = ({ side, glint }: Props) => {
+export const CoinFace = ({ side, glint, sign: signArt }: Props) => {
   // Each face needs its own ids; `useId` can hold characters a `url(#…)`
   // reference does not take.
   const id = useId().replace(/\W/g, "");
@@ -55,11 +54,9 @@ export const CoinFace = ({ side, glint }: Props) => {
           <clipPath id={clip}>
             <circle cx="60" cy="60" r="58" />
           </clipPath>
-          <path
-            id={sign}
-            d={DIRHAM_SIGN_PATH}
-            transform={SIGN_TRANSFORM}
-          />
+          <g id={sign} transform={SIGN_TRANSFORM}>
+            {signArt ?? <DirhamSign />}
+          </g>
         </defs>
         <circle cx="60" cy="60" r="58" fill={`url(#${rim})`} />
         <circle

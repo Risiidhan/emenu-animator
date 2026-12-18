@@ -9,16 +9,12 @@ const RISE = [0.3, 0.7, 0.2, 1] as const;
 
 /** Every duration and delay of the words, in ms at 1x. */
 const WORDS = {
-  /** The processing words rise in this long after the coin's launch begins. */
   processing: { delayMs: 668, riseMs: 380, distancePx: 10 },
-  /** The old words go: out of sight, and, for the success, lifted a little. */
   leave: { ms: 200, ease: "easeIn", successLiftPx: -8 },
-  /** "Payment successful" rises once the tick has landed (740 ms), a beat later; the amount follows. */
   paid: { delayMs: 1460, riseMs: 420, amountDelayMs: 160, distancePx: 14 },
-  /** The failure's words, and its button, rise once the cross has landed (1580 ms), a beat later. */
   failure: { delayMs: 2100, riseMs: 380, distancePx: 12 },
-  /** The app's chip rises last: on the success once the amount is in (2560 ms), otherwise a beat after the words. */
-  chip: { paidDelayMs: 2560, afterWordsMs: 160, riseMs: 420, distancePx: 6 },
+
+  chip: { afterPaidHeadingMs: 700, afterWordsMs: 160, riseMs: 320, distancePx: 10, fromScale: 0.96 },
 } as const;
 
 /** The stages that end like the failure: the coin drops and a mark lands. */
@@ -28,14 +24,13 @@ const FAILURE_LIKE: ReadonlySet<AnimationType> = new Set([
   AnimationType.PAYMENT_CANCELLED,
 ]);
 
-type Rise = { distancePx: number; delayMs: number; riseMs: number };
+type Rise = { distancePx: number; delayMs: number; riseMs: number; fromScale?: number };
 
-/** The element rising in from `distancePx` below, held clear by its first frame until its turn. */
-const rise = (player: AnimationPlayer, element: Element, { distancePx, delayMs, riseMs }: Rise) =>
+const rise = (player: AnimationPlayer, element: Element, { distancePx, delayMs, riseMs, fromScale }: Rise) =>
   player.playFrames(
     element,
     [
-      { opacity: 0, transform: `translateY(${distancePx}px)` },
+      { opacity: 0, transform: `translateY(${distancePx}px)${fromScale === undefined ? "" : ` scale(${fromScale})`}` },
       { opacity: 1, transform: "none" },
     ],
     { durationMs: riseMs, delayMs, ease: RISE, settle: true },
@@ -51,7 +46,7 @@ export const playWordsLayer = (layer: HTMLElement, type: AnimationType, leavingT
   const { processing, leave, paid, failure, chip } = WORDS;
   const chipElement = layer.querySelector('[data-part="chip"]');
   const riseChip = (delayMs: number) => {
-    if (chipElement) rise(player, chipElement, { distancePx: chip.distancePx, delayMs, riseMs: chip.riseMs });
+    if (chipElement) rise(player, chipElement, { distancePx: chip.distancePx, delayMs, riseMs: chip.riseMs, fromScale: chip.fromScale });
   };
   if (leavingTo) {
     const lift = leavingTo === AnimationType.PAYMENT_SUCCESS ? leave.successLiftPx : 0;
@@ -74,7 +69,7 @@ export const playWordsLayer = (layer: HTMLElement, type: AnimationType, leavingT
     const amount = layer.querySelector('[data-part="paidAmount"]');
     if (heading) rise(player, heading, paid);
     if (amount) rise(player, amount, { ...paid, delayMs: paid.delayMs + paid.amountDelayMs });
-    riseChip(chip.paidDelayMs);
+    riseChip(paid.delayMs + chip.afterPaidHeadingMs);
   }
   return () => player.stop();
 };
