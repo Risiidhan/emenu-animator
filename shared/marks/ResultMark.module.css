@@ -1,0 +1,36 @@
+/* A mark on a disc in the coin's slot: 112 px of mark in a 220 x 128 box. */
+.box {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 220px;
+  height: 128px;
+}
+
+.slot {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 8px auto 0;
+}
+
+.disc {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stroke {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}

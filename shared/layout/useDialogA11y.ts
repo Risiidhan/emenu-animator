@@ -6,7 +6,9 @@ import { useEffect, useRef } from "react";
  * the screen, announcing `announcement` when it changes, and handing focus
  * back when the screen exits.
  */
-export const useDialogA11y = <T extends HTMLElement>(announcement: string) => {
+export const useDialogA11y = <T extends HTMLElement>(
+  announcement: string,
+) => {
   const ref = useRef<T>(null);
 
   useEffect(() => {
