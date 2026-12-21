@@ -1,0 +1,170 @@
+/* The coin's drawing. Colours are the eMenu DLS tokens. */
+
+.coin {
+  /* The gold highlight has no DLS token (the DLS has no gold), so it is a
+     study value from the design. The rest are the DLS yellow and amber
+     tokens, which have no semantic name for a coin. */
+  --coin-hi: #ffe27a;
+  --coin-base: var(--emenu-warning-bg-high);
+  --coin-mid: var(--emenu-warning-400);
+  --coin-deep: var(--emenu-warning-bg);
+  --coin-ink: var(--emenu-warning-on-bg-subtle);
+
+  /* The coin is turned about its own middle, so it needs a vanishing point
+     of its own. */
+  perspective: 640px;
+  filter: drop-shadow(
+    0 6px 8px color-mix(in srgb, var(--coin-ink) 22%, transparent)
+  );
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* A slice of the rim; its depth is set on the element. */
+.edge {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--coin-base),
+    var(--coin-deep) 70%
+  );
+}
+
+/* A face; its depth is set on the element. */
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* The wrapper that turns the coin back and forth while it climbs. */
+.wobble {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* The streaks that trail under the coin as it shoots up. Out of sight at
+   rest; the launch and the climb bring them in. */
+.streaks {
+  position: absolute;
+  inset-inline: 4%;
+  top: 58%;
+  height: 170px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.streaks i {
+  position: absolute;
+  top: 0;
+  inset-inline-start: var(--x);
+  width: 4px;
+  height: var(--h);
+  margin-inline-start: -2px;
+  border-radius: 4px;
+  transform-origin: top;
+  background: linear-gradient(
+    to bottom,
+    var(--emenu-text-placeholder),
+    transparent
+  );
+}
+
+.streaks i:nth-child(even) {
+  width: 2px;
+  margin-inline-start: -1px;
+  background: linear-gradient(
+    to bottom,
+    var(--emenu-border-default),
+    transparent
+  );
+}
+
+/* Short air lines drifting down under the climbing coin. */
+.air {
+  position: absolute;
+  inset-inline: 22%;
+  top: 104%;
+  height: 64px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.air i {
+  position: absolute;
+  top: 0;
+  inset-inline-start: var(--x);
+  width: 2px;
+  height: 14px;
+  margin-inline-start: -1px;
+  border-radius: 2px;
+  background: var(--emenu-border-default);
+}
+
+/* The streaks above the coin as it falls: they hang from the coin's top,
+   and fade toward the top of the screen. */
+.streaksUp {
+  top: auto;
+  bottom: 58%;
+}
+
+.streaksUp i {
+  top: auto;
+  bottom: 0;
+  transform-origin: bottom;
+  background: linear-gradient(
+    to top,
+    var(--emenu-border-default),
+    transparent
+  );
+}
+
+.box {
+  position: relative;
+  width: 220px;
+  height: 128px;
+  grid-area: 1 / 1;
+}
+
+.lift {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 8px auto 0;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+}
+
+.faceSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shadowSpot {
+  position: absolute;
+  inset-inline: 0;
+  top: 114px;
+  display: block;
+  width: 84px;
+  height: 14px;
+  margin-inline: auto;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--emenu-text-strong) 20%, transparent),
+    transparent
+  );
+}

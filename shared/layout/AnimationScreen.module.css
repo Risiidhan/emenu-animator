@@ -1,0 +1,89 @@
+/* The frame every animation is drawn in. It follows the size of the screen
+   it fills (a size container), not the browser window. The queries see the
+   screen minus its 24 px padding. */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: clip;
+  container-type: size;
+  outline: none;
+  font-family: var(--font-app, "Inter", system-ui, sans-serif);
+  box-sizing: border-box;
+}
+
+.screen *,
+.screen *::before,
+.screen *::after {
+  box-sizing: border-box;
+}
+
+/* The hero and the words: one centred column, at most 448 px wide. */
+.column {
+  --heading-size: 24px;
+  --heading-line: 28px;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 448px;
+  padding-block-end: 64px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The hero parts share one cell: full-screen parts place themselves against the screen. */
+.hero {
+  display: grid;
+  place-items: center;
+}
+
+.top,
+.action {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.top {
+  top: 0;
+}
+
+.action {
+  bottom: 0;
+}
+
+/* A short phone: the heading at 20 px. */
+@container (min-width: 291px) and (max-width: 340px) and (max-height: 640px) {
+  .column {
+    --heading-size: 20px;
+    --heading-line: 24px;
+  }
+}
+
+/* A 320 px phone: the heading at 18 px. */
+@container (max-width: 290px) {
+  .column {
+    --heading-size: 18px;
+    --heading-line: 20px;
+  }
+}
+
+@container (max-height: 440px) {
+  .column {
+    padding-block-end: 0;
+  }
+}
+
+/* A short screen turned sideways: the coin and the words side by side. */
+@container (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .column {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-items: start;
+    padding-block-end: 0;
+    text-align: start;
+    text-wrap: pretty;
+  }
+}
