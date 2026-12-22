@@ -48,3 +48,20 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* The chip hangs 12 px under the words, out of the layout, centred on them. */
+.chip {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  display: flex;
+  justify-content: center;
+  margin-block-start: 12px;
+}
+
+/* A short screen turned sideways: the chip starts where the words start. */
+@container (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .chip {
+    justify-content: start;
+  }
+}

@@ -87,9 +87,7 @@ const WordsLayer = ({
       )}
       {/* Hangs under the words, out of the layout, so nothing shifts for it. */}
       {chip && (
-        <div
-          data-part="chip"
-          className="absolute inset-x-0 top-full mt-3 flex justify-center">
+        <div data-part="chip" className={styles.chip}>
           {chip}
         </div>
       )}

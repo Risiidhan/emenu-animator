@@ -80,6 +80,8 @@
 @container (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .column {
     grid-auto-flow: column;
+    width: auto;
+    max-width: none;
     align-items: center;
     justify-items: start;
     padding-block-end: 0;
