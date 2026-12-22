@@ -1,0 +1,32 @@
+/*
+ * What an app imports: the DLS tokens and the library's extra classes,
+ * without Tailwind itself. The app's own stylesheet imports Tailwind first.
+ */
+@import "./tokens/primitives.css";
+@import "./tokens/semantic.css";
+@import "./tokens/theme.css";
+
+/*
+ * Classes the apps' theme does not have yet: a DLS token on a property its
+ * own class does not cover (a text or border colour as a fill). Each name is
+ * the property followed by the token's DLS name, so `bg-text-placeholder` is
+ * `text-placeholder` as a background.
+ */
+@theme inline {
+  --background-color-text-placeholder: var(--emenu-text-placeholder);
+  --background-color-text-faint: var(--emenu-text-faint);
+  --background-color-border-input: var(--emenu-border-input);
+  --background-color-border-default: var(--emenu-border-default);
+  --background-color-success-border: var(--emenu-success-border);
+
+  --fill-warning-bg-high: var(--emenu-warning-bg-high);
+  --fill-success-bg: var(--emenu-success-bg);
+  --fill-warning-400: var(--emenu-warning-400);
+  --fill-success-border: var(--emenu-success-border);
+
+  --stroke-warning-bg-high: var(--emenu-warning-bg-high);
+  --stroke-success-bg: var(--emenu-success-bg);
+  --stroke-warning-400: var(--emenu-warning-400);
+  --stroke-success-border: var(--emenu-success-border);
+  --stroke-success-bg-subtle: var(--emenu-success-bg-subtle);
+}
