@@ -16,10 +16,46 @@ The app decides which stage is showing and passes the words. The library draws t
 
 Change `component` on the same `Animator` and the coin carries on from where it is; it does not restart.
 
+## Install
+
+The package is installed from this repository; it is not on the npm registry.
+
+```sh
+yarn add emenu-animator@github:Risiidhan/emenu-animator#shadow
+```
+
+`shadow` is the branch with everything merged. Yarn pins the commit in `yarn.lock`, so run `yarn upgrade emenu-animator` to pick up later pushes.
+
+In a Next app, let Next compile the package's TypeScript source:
+
+```ts
+// next.config.ts
+transpilePackages: ["emenu-animator"],
+```
+
+In the app's stylesheet, after `@import "tailwindcss";`:
+
+```css
+@import "emenu-animator/styles/animator.css";
+
+/* Tailwind reads the library's files for the classes they use. */
+@source "../../../node_modules/emenu-animator";
+```
+
+The `@source` path is relative to the stylesheet. `styles/animator.css` holds the DLS tokens and the few extra classes the library adds, without Tailwind itself.
+
+The DLS theme defines `border-input`. An app that already has its own `--color-input` gets the DLS colour on that class once the stylesheet is imported; to keep its own, it sets the name back after the import:
+
+```css
+@theme inline {
+  --border-color-input: var(--input);
+}
+```
+
 ## Use
 
 ```tsx
-import { AnimationType, Animator } from "animator";
+import { AnimationType, Animator } from "emenu-animator";
 
 <Animator
   component={AnimationType.PAYMENT_SUCCESS}
@@ -72,8 +108,8 @@ const OutletSign = () => <path d="…" />;
 ## What the app needs
 
 - `react` and `react-dom` 18 or later, and `motion` 12 or later.
-- Tailwind 4 with the eMenu DLS theme. The library's colours are DLS class names (`bg-canvas`, `text-strong`). `styles/globals.css` holds the tokens and the few extra classes the library adds; import it, or point your own Tailwind at the library's files.
-- A bundler that handles TypeScript sources and CSS modules. The package ships its source; there is no build step.
+- Tailwind 4 with the eMenu DLS theme. The library's colours are DLS class names (`bg-canvas`, `text-strong`). `styles/animator.css` brings the tokens and the few extra classes the library adds; see Install.
+- A bundler that handles TypeScript sources and CSS modules. The package ships its source; there is no build step. In Next that means `transpilePackages`.
 
 ## Develop
 
@@ -93,5 +129,5 @@ components/         one file per stage
 shared/             the parts stages are built from: coin, marks, effects, backgrounds, layout
 animationUtils/     timings and sequences, one folder per part
 types/              enums and types
-styles/             Tailwind entry and the DLS tokens
+styles/             animator.css for apps, the preview's Tailwind entry, and the DLS tokens
 ```
